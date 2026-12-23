@@ -1,0 +1,26 @@
+[theme]
+base = "light"
+primaryColor = "#3350C4"
+backgroundColor = "#F3F5F9"
+secondaryBackgroundColor = "#FFFFFF"
+textColor = "#151C33"
+borderColor = "#E4E8F1"
+showWidgetBorder = true
+baseRadius = "medium"
+font = "'Plus Jakarta Sans':https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap, sans-serif"
+baseFontSize = 15
+metricValueFontSize = "1.7rem"
+metricValueFontWeight = 700
+greenTextColor = "#13703F"
+greenBackgroundColor = "#DFF4E8"
+redTextColor = "#B0361B"
+redBackgroundColor = "#FCE6DF"
+
+[theme.sidebar]
+backgroundColor = "#FFFFFF"
+
+[client]
+toolbarMode = "minimal"
+
+[browser]
+gatherUsageStats = false

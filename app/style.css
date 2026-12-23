@@ -1,0 +1,288 @@
+:root {
+  --ink: #151c33;
+  --muted: #66708a;
+  --line: #e4e8f1;
+  --accent: #3350c4;
+  --tint: #a9b7ec;
+  --wash: #eef1fb;
+}
+
+[data-testid="stMainBlockContainer"] {
+  max-width: 1440px;
+  padding: 1.75rem 2rem 2rem;
+}
+
+[data-testid="stHeader"] {
+  background: transparent;
+}
+
+[data-testid="stSidebar"] {
+  border-right: 1px solid var(--line);
+}
+
+[data-testid="stSidebarHeader"] {
+  position: absolute;
+  top: 0.9rem;
+  right: 0;
+  z-index: 1;
+}
+
+[data-testid="stSidebarUserContent"] {
+  padding-top: 1.75rem;
+}
+
+[data-testid="stSidebar"] [data-testid="stPageLink-NavLink"] {
+  padding: 0.6rem 0.9rem;
+  border-radius: 12px;
+}
+
+[class*="st-key-nav_active"] [data-testid="stPageLink-NavLink"] {
+  background: var(--ink);
+}
+
+[class*="st-key-nav_active"] [data-testid="stPageLink-NavLink"] * {
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.icon {
+  font-family: "Material Symbols Rounded";
+  font-size: 1.2rem;
+  font-weight: 400;
+  line-height: 1;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-bottom: 1rem;
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.brand .icon {
+  display: grid;
+  place-items: center;
+  width: 2.3rem;
+  height: 2.3rem;
+  border-radius: 11px;
+  background: var(--ink);
+  color: #ffffff;
+}
+
+.source {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.8rem;
+  line-height: 1.6;
+}
+
+.source strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.page-title {
+  margin: 0;
+  padding: 0;
+  font-size: 1.6rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+
+.page-note {
+  margin-top: 0.2rem;
+  color: var(--muted);
+  font-size: 0.87rem;
+}
+
+[data-testid="stMetric"],
+[class*="st-key-card_"] {
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: #ffffff;
+}
+
+[data-testid="stMetric"] {
+  padding: 1.1rem 1.25rem;
+}
+
+[data-testid="stMetric"] label {
+  margin-bottom: 0.35rem;
+  color: var(--muted);
+}
+
+[data-testid="stMetric"] label [data-testid="stIconMaterial"] {
+  color: var(--accent);
+}
+
+[class*="st-key-card_"] {
+  padding: 1.2rem 1.25rem;
+}
+
+[class*="st-key-card_dark"] {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: #ffffff;
+}
+
+.card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.card-head .icon {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 10px;
+  background: var(--wash);
+  color: var(--accent);
+}
+
+[class*="st-key-card_dark"] .card-head .icon {
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+}
+
+.legend {
+  display: flex;
+  gap: 1rem;
+  margin-left: auto;
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-weight: 500;
+}
+
+.legend span::before {
+  content: "";
+  display: inline-block;
+  width: 0.6rem;
+  height: 0.6rem;
+  margin-right: 0.4rem;
+  border-radius: 3px;
+  background: var(--accent);
+}
+
+.legend span + span::before {
+  background: var(--tint);
+}
+
+.headline {
+  font-size: 1.7rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.headline small {
+  display: block;
+  margin-top: 0.15rem;
+  font-size: 0.82rem;
+  font-weight: 500;
+  opacity: 0.72;
+}
+
+.markets-title {
+  margin-bottom: 0.7rem;
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-weight: 500;
+}
+
+.market {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  margin-bottom: 0.65rem;
+  font-size: 0.87rem;
+}
+
+.market strong,
+.products strong {
+  font-weight: 600;
+}
+
+.track {
+  display: block;
+  width: 100%;
+  height: 6px;
+  margin-top: 0.35rem;
+  border-radius: 3px;
+  background: var(--wash);
+}
+
+.track i {
+  display: block;
+  height: 100%;
+  border-radius: 3px;
+  background: var(--accent);
+}
+
+.products {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.87rem;
+}
+
+.products th {
+  padding: 0 0.5rem 0.6rem 0;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 500;
+  text-align: left;
+}
+
+.products td {
+  padding: 0.55rem 0.5rem 0.55rem 0;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.products tr:last-child td {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.products .number {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.products .share {
+  width: 24%;
+  padding: 0 0 0.35rem 0.75rem;
+}
+
+.products small {
+  display: block;
+  color: var(--muted);
+  font-size: 0.77rem;
+}
+
+[data-testid="stPopoverBody"] {
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: #ffffff;
+}
+
+@media (max-width: 640px) {
+  [data-testid="stMainBlockContainer"] {
+    padding: 3rem 1rem 1.5rem;
+  }
+
+  .products .share {
+    display: none;
+  }
+}
