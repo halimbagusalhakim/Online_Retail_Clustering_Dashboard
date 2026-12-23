@@ -25,6 +25,12 @@ def headline(value, note):
     st.html(f'<div class="headline">{escape(value)}<small>{escape(note)}</small></div>')
 
 
+def show_metric(column, label, icon, value, note, help=None):
+    column.metric(
+        label, value, delta=note, delta_color="off", delta_arrow="off", icon=icon, help=help, height="stretch"
+    )
+
+
 def track(value, largest):
     width = max(value, 0) / largest * 100 if largest > 0 else 0
     return f'<span class="track"><i style="width:{width:.1f}%"></i></span>'
@@ -73,6 +79,29 @@ def recommendation_table(products):
         [("", "rank"), ("Product", "text"), ("Typical price", "number")],
         [
             (product.Rank, product_cell(product), f"<strong>£{product.TypicalPrice:,.2f}</strong>")
+            for product in products.itertuples()
+        ],
+    )
+
+
+def match_table(products):
+    largest = products["Confidence"].max()
+    render_table(
+        [
+            ("Product", "text"),
+            ("Orders<br>together", "number"),
+            ("Lift", "number"),
+            ("Also<br>bought", "number"),
+            ("", "share"),
+        ],
+        [
+            (
+                product_cell(product),
+                f"{product.Orders:,}",
+                f"{product.Lift:.1f}",
+                f"<strong>{product.Confidence:.0%}</strong>",
+                track(product.Confidence, largest),
+            )
             for product in products.itertuples()
         ],
     )
