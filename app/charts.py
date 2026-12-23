@@ -9,6 +9,7 @@ ACCENT = "#3350C4"
 TINT = "#A9B7EC"
 WASH = "#E6EAF8"
 FONT = "Plus Jakarta Sans, sans-serif"
+CONFIG = {"displayModeBar": False, "locales": {"en": {"format": {"currency": ["£", ""]}}}}
 
 
 def format_money(value):
@@ -19,6 +20,10 @@ def format_money(value):
     if value >= 10_000:
         return f"{sign}£{value / 1e3:,.0f}k"
     return f"{sign}£{value:,.0f}"
+
+
+def format_date(date):
+    return f"{date.day} {date:%b %Y}"
 
 
 def show_chart(figure, height, name):
@@ -33,7 +38,7 @@ def show_chart(figure, height, name):
     )
     figure.update_xaxes(fixedrange=True)
     figure.update_yaxes(fixedrange=True)
-    st.plotly_chart(figure, theme=None, width="stretch", key=name, config={"displayModeBar": False})
+    st.plotly_chart(figure, theme=None, width="stretch", key=name, config=CONFIG)
 
 
 def month_axis(figure, months):
@@ -62,7 +67,7 @@ def monthly_bars(current, previous=None):
     figure.update_layout(barmode="group", bargap=0.32, bargroupgap=0.1)
     month_axis(figure, current.index)
     figure.update_yaxes(
-        tickprefix="£", tickformat="~s", ticksuffix="  ", nticks=5, gridcolor=GRID, zeroline=False, automargin=True
+        tickformat="$~s", ticksuffix="  ", nticks=5, gridcolor=GRID, zeroline=False, automargin=True
     )
     return figure
 

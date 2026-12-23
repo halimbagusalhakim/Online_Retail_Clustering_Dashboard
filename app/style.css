@@ -269,6 +269,12 @@
   padding: 0 0 0.35rem 0.75rem;
 }
 
+.table .rank {
+  width: 1.9rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
 .table small {
   display: block;
   color: var(--muted);
