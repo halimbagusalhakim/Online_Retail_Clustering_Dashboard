@@ -42,7 +42,10 @@ def summarize_products(transactions):
     ranked = counts.reset_index().sort_values(
         ["StockCode", "IsReturn", "Count", "Description"], ascending=[True, True, False, True]
     )
-    return ranked.drop_duplicates("StockCode")[["StockCode", "Description"]]
+    products = ranked.drop_duplicates("StockCode")[["StockCode", "Description"]]
+    sales = transactions[~transactions["IsReturn"]]
+    prices = sales.groupby("StockCode", as_index=False).agg(TypicalPrice=("Price", "median"))
+    return products.merge(prices, on="StockCode", how="left")
 
 
 def summarize_customers(orders):
@@ -58,6 +61,24 @@ def summarize_customers(orders):
     return customers[columns].sort_values("NetSales", ascending=False)
 
 
+def summarize_customer_products(transactions, limit=5):
+    purchases = (
+        transactions.rename(columns={"Customer ID": "CustomerID"})
+        .dropna(subset=["CustomerID"])
+        .groupby(["CustomerID", "StockCode"], as_index=False)
+        .agg(Quantity=("Quantity", "sum"), NetSales=("TotalPrice", "sum"))
+    )
+    ranked = purchases[purchases["NetSales"] > 0].sort_values(
+        ["CustomerID", "NetSales", "StockCode"], ascending=[True, False, True]
+    )
+    return ranked.groupby("CustomerID").head(limit)
+
+
+def load_recommendations():
+    recommendations = pd.read_pickle(SOURCE / "customer_recommendations.pkl")
+    return recommendations.rename(columns={"Customer ID": "CustomerID"})[["CustomerID", "Rank", "StockCode"]]
+
+
 def main():
     transactions = load_transactions()
     orders = summarize_orders(transactions)
@@ -66,6 +87,8 @@ def main():
         "product_sales": summarize_product_sales(transactions),
         "products": summarize_products(transactions),
         "customers": summarize_customers(orders),
+        "customer_products": summarize_customer_products(transactions),
+        "recommendations": load_recommendations(),
     }
 
     TARGET.mkdir(parents=True, exist_ok=True)

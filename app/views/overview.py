@@ -171,7 +171,6 @@ with product_column:
             .nlargest(5, "NetSales")
             .merge(load_table("products"), on="StockCode")
         )
-        top_products["Description"] = top_products["Description"].str.capitalize()
         product_table(top_products)
 
 with weekday_column:
