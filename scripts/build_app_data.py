@@ -43,6 +43,7 @@ def summarize_products(transactions):
         ["StockCode", "IsReturn", "Count", "Description"], ascending=[True, True, False, True]
     )
     products = ranked.drop_duplicates("StockCode")[["StockCode", "Description"]]
+    products["Description"] = products["Description"].str.split().str.join(" ")
     sales = transactions[~transactions["IsReturn"]]
     prices = sales.groupby("StockCode", as_index=False).agg(TypicalPrice=("Price", "median"))
     return products.merge(prices, on="StockCode", how="left")
@@ -79,6 +80,13 @@ def load_recommendations():
     return recommendations.rename(columns={"Customer ID": "CustomerID"})[["CustomerID", "Rank", "StockCode"]]
 
 
+def load_product_pairs(orders):
+    rules = pd.read_pickle(SOURCE / "product_rules.pkl")
+    rules["Orders"] = (rules["Support"] * (~orders["IsReturn"]).sum()).round().astype(int)
+    pairs = rules.rename(columns={"Antecedent": "StockCode", "Consequent": "PairedCode"})
+    return pairs[["StockCode", "PairedCode", "Orders", "Confidence", "Lift"]]
+
+
 def main():
     transactions = load_transactions()
     orders = summarize_orders(transactions)
@@ -89,6 +97,7 @@ def main():
         "customers": summarize_customers(orders),
         "customer_products": summarize_customer_products(transactions),
         "recommendations": load_recommendations(),
+        "product_pairs": load_product_pairs(orders),
     }
 
     TARGET.mkdir(parents=True, exist_ok=True)
