@@ -7,6 +7,10 @@
   --wash: #eef1fb;
 }
 
+[data-testid="stApp"] {
+  background: #f3f5f9;
+}
+
 [data-testid="stMainBlockContainer"] {
   max-width: 1440px;
   padding: 1.75rem 2rem 2rem;
@@ -207,7 +211,7 @@
 }
 
 .market strong,
-.products strong {
+.table strong {
   font-weight: 600;
 }
 
@@ -227,13 +231,13 @@
   background: var(--accent);
 }
 
-.products {
+.table {
   width: 100%;
   border-collapse: collapse;
   font-size: 0.87rem;
 }
 
-.products th {
+.table th {
   padding: 0 0.5rem 0.6rem 0;
   border: 0;
   border-bottom: 1px solid var(--line);
@@ -243,32 +247,56 @@
   text-align: left;
 }
 
-.products td {
+.table td {
   padding: 0.55rem 0.5rem 0.55rem 0;
   border: 0;
   border-bottom: 1px solid var(--line);
 }
 
-.products tr:last-child td {
+.table tr:last-child td {
   border-bottom: 0;
   padding-bottom: 0;
 }
 
-.products .number {
+.table .number {
   text-align: right;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
 
-.products .share {
+.table .share {
   width: 24%;
   padding: 0 0 0.35rem 0.75rem;
 }
 
-.products small {
+.table small {
   display: block;
   color: var(--muted);
   font-size: 0.77rem;
+}
+
+[class*="st-key-card_segment_profile"] .table td {
+  padding-block: 0.85rem;
+}
+
+.actions p {
+  margin: 0 0 1rem;
+  color: #c9d1e8;
+  line-height: 1.6;
+}
+
+.actions ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.actions li {
+  margin: 0;
+  padding: 0.75rem 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  font-weight: 500;
+  line-height: 1.5;
 }
 
 [data-testid="stPopoverBody"] {
@@ -282,7 +310,20 @@
     padding: 3rem 1rem 1.5rem;
   }
 
-  .products .share {
+  .table {
+    font-size: 0.8rem;
+  }
+
+  .table th {
+    font-size: 0.72rem;
+  }
+
+  .table th,
+  .table td {
+    padding-right: 0.15rem;
+  }
+
+  .table .share {
     display: none;
   }
 }

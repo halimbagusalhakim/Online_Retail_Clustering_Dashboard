@@ -45,12 +45,27 @@ def summarize_products(transactions):
     return ranked.drop_duplicates("StockCode")[["StockCode", "Description"]]
 
 
+def summarize_customers(orders):
+    segments = pd.read_pickle(SOURCE / "customer_segments.pkl").rename_axis("CustomerID").reset_index()
+    purchases = orders[~orders["IsReturn"]].sort_values(["Date", "Invoice"])
+    last_orders = purchases.groupby("CustomerID", as_index=False).agg(
+        Country=("Country", "last"), LastOrder=("Date", "last")
+    )
+    customers = segments.merge(last_orders, on="CustomerID", validate="one_to_one").rename(
+        columns={"Recency": "DaysSinceLastOrder", "Frequency": "Orders", "Monetary": "NetSales"}
+    )
+    columns = ["CustomerID", "Segment", "Country", "LastOrder", "DaysSinceLastOrder", "Orders", "NetSales"]
+    return customers[columns].sort_values("NetSales", ascending=False)
+
+
 def main():
     transactions = load_transactions()
+    orders = summarize_orders(transactions)
     tables = {
-        "orders": summarize_orders(transactions),
+        "orders": orders,
         "product_sales": summarize_product_sales(transactions),
         "products": summarize_products(transactions),
+        "customers": summarize_customers(orders),
     }
 
     TARGET.mkdir(parents=True, exist_ok=True)

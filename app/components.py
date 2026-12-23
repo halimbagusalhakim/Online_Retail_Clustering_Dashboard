@@ -17,6 +17,10 @@ def card(key, title, icon, legend=()):
         yield
 
 
+def page_title(title, note):
+    st.html(f'<h1 class="page-title">{escape(title)}</h1><div class="page-note">{escape(note)}</div>')
+
+
 def headline(value, note):
     st.html(f'<div class="headline">{escape(value)}<small>{escape(note)}</small></div>')
 
@@ -45,6 +49,27 @@ def product_table(products):
         for product in products.itertuples()
     )
     st.html(
-        '<table class="products"><thead><tr><th>Product</th><th class="number">Units</th>'
+        '<table class="table"><thead><tr><th>Product</th><th class="number">Units</th>'
         f'<th class="number">Net sales</th><th class="share"></th></tr></thead><tbody>{rows}</tbody></table>'
     )
+
+
+def segment_table(profile):
+    rows = "".join(
+        f"<tr><td><strong>{escape(segment.Index)}</strong></td>"
+        f'<td class="number">{segment.Customers:,}</td>'
+        f'<td class="number">{segment.DaysSinceLastOrder:,.0f}</td>'
+        f'<td class="number">{segment.Orders:,.0f}</td>'
+        f'<td class="number"><strong>{format_money(segment.NetSales)}</strong></td></tr>'
+        for segment in profile.itertuples()
+    )
+    st.html(
+        '<table class="table"><thead><tr><th>Segment</th><th class="number">Customers</th>'
+        '<th class="number">Days since<br>last order</th><th class="number">Orders</th>'
+        f'<th class="number">Net sales</th></tr></thead><tbody>{rows}</tbody></table>'
+    )
+
+
+def action_list(description, actions):
+    items = "".join(f"<li>{escape(action)}</li>" for action in actions)
+    st.html(f'<div class="actions"><p>{escape(description)}</p><ul>{items}</ul></div>')
