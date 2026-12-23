@@ -9,11 +9,10 @@ from charts import (
     show_chart,
     weekday_bars,
 )
-from components import card, headline, market_list, product_table
-from data import load_table
+from components import card, headline, market_list, page_title, product_table
+from data import ALL_COUNTRIES, in_country, load_table
 
 HOME_COUNTRY = "United Kingdom"
-ALL_COUNTRIES = "All countries"
 PARTIAL_MONTH = pd.Timestamp("2011-12-01")
 LAST_12_MONTHS = (pd.Timestamp("2010-12-01"), pd.Timestamp("2011-11-01"))
 ONE_YEAR = pd.DateOffset(years=1)
@@ -30,10 +29,6 @@ def format_period(start, end):
 
 def set_period(start, end):
     st.session_state.update(start_month=start, end_month=end)
-
-
-def in_country(table, country):
-    return table if country == ALL_COUNTRIES else table[table["Country"] == country]
 
 
 def summarize(orders):
@@ -67,7 +62,7 @@ with title_column:
         if has_previous
         else "No year-earlier data for the full period"
     )
-    st.html(f'<h1 class="page-title">Sales overview</h1><div class="page-note">{note}</div>')
+    page_title("Sales overview", note)
 country = country_column.selectbox("Country", [ALL_COUNTRIES, *countries], label_visibility="collapsed")
 with period_column.popover(
     format_period(start, end), icon=":material/calendar_month:", width="stretch", key="period_menu"

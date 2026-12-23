@@ -125,3 +125,26 @@ def customer_line(customers):
     figure.update_xaxes(dtick="M6" if len(customers) > 13 else "M3", tickfont=dict(color="#B4BEDC"))
     figure.update_yaxes(visible=False, rangemode="tozero")
     return figure
+
+
+def share_bars(shares):
+    shares = shares.iloc[::-1]
+    figure = go.Figure()
+    for column, color in [("Customers", TINT), ("NetSales", ACCENT)]:
+        figure.add_bar(
+            x=shares[column],
+            y=shares.index,
+            orientation="h",
+            marker=dict(color=color, cornerradius=5),
+            text=[f"{value:.0%}" for value in shares[column]],
+            textposition="outside",
+            textfont=dict(color=INK, size=13),
+            constraintext="none",
+            cliponaxis=False,
+            hovertemplate=f"%{{y}}<br><b>%{{x:.1%}}</b> of {'customers' if column == 'Customers' else 'net sales'}"
+            "<extra></extra>",
+        )
+    figure.update_layout(barmode="group", bargap=0.32, bargroupgap=0.12)
+    figure.update_xaxes(visible=False, range=[0, max(shares.max().max() * 1.22, 0.01)])
+    figure.update_yaxes(tickfont=dict(color=INK, size=13), ticksuffix="   ", showgrid=False, automargin=True)
+    return figure

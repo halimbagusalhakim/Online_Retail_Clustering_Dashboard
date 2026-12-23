@@ -12,6 +12,7 @@ st.html(Path(__file__).with_name("style.css"))
 
 pages = [
     st.Page("views/overview.py", title="Overview", icon=":material/space_dashboard:", default=True),
+    st.Page("views/customer_segments.py", title="Customer segments", icon=":material/groups:"),
 ]
 page = st.navigation(pages, position="hidden")
 

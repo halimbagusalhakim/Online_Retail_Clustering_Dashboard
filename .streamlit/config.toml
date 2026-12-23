@@ -1,10 +1,11 @@
 [theme]
 base = "light"
 primaryColor = "#3350C4"
-backgroundColor = "#F3F5F9"
+backgroundColor = "#FFFFFF"
 secondaryBackgroundColor = "#FFFFFF"
 textColor = "#151C33"
 borderColor = "#E4E8F1"
+dataframeHeaderBackgroundColor = "#F7F8FC"
 showWidgetBorder = true
 baseRadius = "medium"
 font = "'Plus Jakarta Sans':https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap, sans-serif"
