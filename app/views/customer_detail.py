@@ -10,6 +10,7 @@ from components import (
     page_title,
     product_table,
     recommendation_table,
+    show_metric,
 )
 from data import load_table
 from segments import SEGMENTS, short_name
@@ -31,12 +32,6 @@ first_order = orders.loc[~orders["IsReturn"], "Date"].min()
 
 with title_column:
     page_title("Customer detail", f"{customer['Country']}, customer since {format_date(first_order)}")
-
-
-def show_metric(column, label, icon, value, note, help=None):
-    column.metric(
-        label, value, delta=note, delta_color="off", delta_arrow="off", icon=icon, help=help, height="stretch"
-    )
 
 
 days = customer["DaysSinceLastOrder"]

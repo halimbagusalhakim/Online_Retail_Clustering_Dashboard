@@ -329,6 +329,10 @@
     padding-right: 0.15rem;
   }
 
+  .table .number + .number {
+    padding-left: 0.6rem;
+  }
+
   .table .share {
     display: none;
   }
