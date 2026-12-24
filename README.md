@@ -123,7 +123,7 @@ GOOGLE_API_KEY=your_key
 Optional scripts:
 
 - `python scripts/evaluate_chatbot.py` runs the 30 evaluation questions.
-- `python scripts/build_product_embeddings.py` lets the assistant search products by meaning. Without it, the search matches words.
+- `python scripts/build_product_embeddings.py` adds embeddings for product search. The included file covers 1,600 of 4,699 product names, which make up 89% of sales. The rest are matched by words.
 
 To rerun the notebooks, put `online_retail_II.xlsx` in `data/raw/` and install `jupyter matplotlib openpyxl scikit-learn scipy torch`. Run them in order, then run `python scripts/build_app_data.py`. The notebook headings are in Indonesian.
 
