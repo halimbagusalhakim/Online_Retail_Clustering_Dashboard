@@ -35,21 +35,32 @@ def collect_numbers(value):
     return {number for match in NUMBER.findall(str(value)) for number, _ in read_number(match)}
 
 
-def find_unsupported_numbers(answer, sources):
-    known = collect_numbers(sources)
-    text = LIST_MARKER.sub("", answer)
-    unsupported = []
+def read_amounts(text):
     for match in NUMBER.finditer(text):
         unit = UNIT.match(text, match.end())
         scales = [UNITS[unit.group(1).lower()] if unit else 1]
         if text[match.end() :].lstrip().startswith("%"):
             scales.append(0.01)
-        supported = any(
-            abs(number - value * scale) <= 0.5 * scale * 10**-decimals + 1e-6
+        readings = [
+            (value * scale, 0.5 * scale * 10**-decimals + 1e-6)
             for value, decimals in read_number(match.group())
             for scale in scales
-            for number in known
-        )
-        if not supported:
-            unsupported.append(match.group() + (unit.group() if unit else ""))
-    return unsupported
+        ]
+        yield match.group() + (unit.group() if unit else ""), readings
+
+
+def find_unsupported_numbers(answer, sources):
+    known = collect_numbers(sources)
+    return [
+        label
+        for label, readings in read_amounts(LIST_MARKER.sub("", answer))
+        if not any(abs(number - value) <= margin for value, margin in readings for number in known)
+    ]
+
+
+def states_number(answer, expected):
+    return any(
+        abs(expected - value) <= min(margin, abs(expected) * 0.01)
+        for _, readings in read_amounts(answer)
+        for value, margin in readings
+    )

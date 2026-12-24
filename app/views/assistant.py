@@ -1,9 +1,8 @@
 import streamlit as st
-from httpx import HTTPError
-from langchain_google_genai._common import GoogleGenerativeAIError
 
 from chatbot import ask
 from components import page_title
+from service_errors import SERVICE_ERRORS
 
 AVATARS = {"user": ":material/person:", "assistant": ":material/forum:"}
 EXAMPLES = [
@@ -33,7 +32,7 @@ def answer_question(question):
     history = [(message["role"], message["text"]) for message in chat if not message.get("failed")]
     try:
         reply = ask(question, history)
-    except (GoogleGenerativeAIError, HTTPError):
+    except SERVICE_ERRORS:
         return {"role": "assistant", "text": UNAVAILABLE, "failed": True}
     return {"role": "assistant", "text": reply["answer"], "queries": reply["queries"]}
 

@@ -1,10 +1,10 @@
 import numpy as np
 import pandas as pd
-from langchain_google_genai._common import GoogleGenerativeAIError
 
 from data import load_table
 from embeddings import embed_query
 from segments import SEGMENTS, short_name
+from service_errors import SERVICE_ERRORS
 
 MAX_ROWS = 20
 MONTH_FORMAT = "%Y-%m"
@@ -265,7 +265,7 @@ def search_products(query, limit=5):
         try:
             found = match_meaning(products, " ".join(words), limit)
             matched_by = "meaning"
-        except (FileNotFoundError, GoogleGenerativeAIError):
+        except (FileNotFoundError, *SERVICE_ERRORS):
             found = match_words(products, words)
             matched_by = "words"
     return {
