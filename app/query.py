@@ -30,6 +30,8 @@ def build_database():
     connection = sqlite3.connect(":memory:")
     for name in TABLES:
         table = load_table(name)
+        if name == "orders":
+            table["OrderCount"] = (~table.pop("IsReturn")).astype(int)
         dates = table.select_dtypes("datetime").columns
         table[dates] = table[dates].apply(lambda column: column.dt.strftime("%Y-%m-%d"))
         table.to_sql(name, connection, index=False)
