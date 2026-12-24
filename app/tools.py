@@ -1,6 +1,9 @@
+import numpy as np
 import pandas as pd
+from langchain_google_genai._common import GoogleGenerativeAIError
 
 from data import load_table
+from embeddings import embed_query
 from segments import SEGMENTS, short_name
 
 MAX_ROWS = 20
@@ -233,20 +236,40 @@ def get_customer(customer_id):
     }
 
 
+def match_words(products, words):
+    names = products["Description"].str.casefold()
+    matches = pd.concat([names.str.contains(word, regex=False) for word in words], axis=1).all(axis=1)
+    return products[matches].sort_values(["NetSales", "StockCode"], ascending=[False, True])
+
+
+def match_meaning(products, query, limit):
+    embeddings = load_table("product_embeddings")
+    similarity = np.vstack(embeddings["Embedding"]).astype(np.float32) @ embed_query(query)
+    scores = pd.Series(similarity, index=embeddings["Description"])
+    products = products.assign(Similarity=products["Description"].map(scores))
+    ranked = products.sort_values(["Similarity", "NetSales"], ascending=False).dropna(subset=["Similarity"])
+    not_embedded = match_words(products[products["Similarity"].isna()], query.split()).head(limit // 2)
+    return pd.concat([ranked.head(limit - len(not_embedded)), not_embedded])
+
+
 def search_products(query, limit=5):
     words = str(query).casefold().split()
     if not words:
         raise ValueError("Enter a product name or stock code.")
-    products = load_table("products")
-    names = products["Description"].str.casefold()
-    matches = products["StockCode"].str.casefold() == " ".join(words)
-    if not matches.any():
-        matches = pd.concat([names.str.contains(word, regex=False) for word in words], axis=1).all(axis=1)
+    limit = limit_rows(limit)
     totals = load_table("product_sales").groupby("StockCode")[["Quantity", "NetSales"]].sum()
-    found = products[matches].join(totals, on="StockCode")
-    found = found.sort_values(["NetSales", "StockCode"], ascending=[False, True])
+    products = load_table("products").join(totals, on="StockCode")
+    found = products[products["StockCode"].str.casefold() == " ".join(words)]
+    matched_by = "stock code"
+    if found.empty:
+        try:
+            found = match_meaning(products, " ".join(words), limit)
+            matched_by = "meaning"
+        except (FileNotFoundError, GoogleGenerativeAIError):
+            found = match_words(products, words)
+            matched_by = "words"
     return {
-        "matching_products": len(found),
+        "matched_by": matched_by,
         "currency": "GBP",
         "products": [
             {
@@ -256,7 +279,7 @@ def search_products(query, limit=5):
                 "quantity": int(row.Quantity),
                 "net_sales": money(row.NetSales),
             }
-            for row in found.head(limit_rows(limit)).itertuples()
+            for row in found.head(limit).itertuples()
         ],
     }
 
