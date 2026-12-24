@@ -71,7 +71,7 @@ DEFINITIONS = [
     (get_sales, SalesInput, "Net sales, orders, customers and average order value for a country and period."),
     (get_top_products, TopProductsInput, "Best-selling products for a country and period."),
     (get_segments, SegmentsInput, "Size, sales, typical behaviour and suggested actions of customer segments."),
-    (find_customers, FindCustomersInput, "Count and list customers by segment, country and time since their last order."),
+    (find_customers, FindCustomersInput, "Rank, count and list customers, such as the biggest or most frequent buyers, by segment, country and time since their last order."),
     (get_customer, CustomerInput, "One customer's profile, most bought products and recommended products."),
     (search_products, SearchProductsInput, "Find products by meaning, with price, quantity sold and net sales."),
     (get_bundles, BundlesInput, "Products often bought in the same order as one product."),
