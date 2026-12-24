@@ -114,11 +114,11 @@ show_metric(
     metrics[0],
     "net_sales",
     "Net sales",
-    ":material/payments:",
+    ":material/currency_pound:",
     format_money(current["net_sales"]),
     help="Sales minus returns.",
 )
-show_metric(metrics[1], "orders", "Orders", ":material/receipt_long:", f"{current['orders']:,}")
+show_metric(metrics[1], "orders", "Orders", ":material/package_2:", f"{current['orders']:,}")
 show_metric(
     metrics[2],
     "customers",
@@ -131,7 +131,7 @@ show_metric(
     metrics[3],
     "average_order",
     "Average order value",
-    ":material/shopping_bag:",
+    ":material/receipt_long:",
     format_money(current["average_order"]),
     help="Net sales divided by orders.",
 )
@@ -141,7 +141,7 @@ sales_column, country_card_column = st.columns([2.6, 1])
 
 with sales_column:
     legend = [format_period(start, end), format_period(start - ONE_YEAR, end - ONE_YEAR)] if has_previous else []
-    with card("monthly_sales", "Net sales by month", "bar_chart", legend):
+    with card("monthly_sales", "Net sales by month", "show_chart", legend):
         monthly = orders.groupby("Month")["NetSales"].sum().reindex(selected_months, fill_value=0)
         previous_monthly = None
         if has_previous:
@@ -153,7 +153,7 @@ with sales_column:
             st.caption("December 2011 covers 1–9 December only.")
 
 with country_card_column:
-    with card("countries", "Sales by country", "public"):
+    with card("countries", "Sales by country", "language"):
         by_country = period_orders.groupby("Country")["NetSales"].sum()
         focus = HOME_COUNTRY if country == ALL_COUNTRIES else country
         show_chart(share_donut(focus, by_country[focus] / by_country.sum()), height=170, name="country_share")
@@ -162,7 +162,7 @@ with country_card_column:
 product_column, weekday_column, customer_column = st.columns([2, 1.3, 1.3])
 
 with product_column:
-    with card("products", "Top products", "inventory_2"):
+    with card("products", "Top products", "sell"):
         product_sales = in_country(all_product_sales, country)
         product_sales = product_sales[product_sales["Month"].between(start, end)]
         top_products = (
@@ -174,7 +174,7 @@ with product_column:
         product_table(top_products)
 
 with weekday_column:
-    with card("weekdays", "Orders by weekday", "calendar_view_week"):
+    with card("weekdays", "Orders by weekday", "calendar_month"):
         by_weekday = purchases["Date"].dt.day_name().value_counts().reindex(WEEKDAYS, fill_value=0)
         show_chart(weekday_bars(by_weekday), height=330, name="weekday_orders")
 

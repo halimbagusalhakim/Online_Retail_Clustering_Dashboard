@@ -39,7 +39,7 @@ metrics = st.columns(4)
 show_metric(
     metrics[0],
     "Net sales",
-    ":material/payments:",
+    ":material/currency_pound:",
     format_money(customer["NetSales"]),
     f"Segment median {format_money(typical['NetSales'])}",
     help="Sales minus returns.",
@@ -47,14 +47,14 @@ show_metric(
 show_metric(
     metrics[1],
     "Orders",
-    ":material/receipt_long:",
+    ":material/package_2:",
     f"{customer['Orders']:,}",
     f"Segment median {typical['Orders']:,.0f}",
 )
 show_metric(
     metrics[2],
     "Average order value",
-    ":material/shopping_bag:",
+    ":material/receipt_long:",
     format_money(customer["AverageOrder"]),
     f"Segment median {format_money(typical['AverageOrder'])}",
     help="Net sales divided by orders.",
@@ -71,21 +71,21 @@ show_metric(
 sales_column, segment_column = st.columns([2.2, 1])
 
 with sales_column:
-    with card("customer_sales", "Net sales by month", "bar_chart"):
+    with card("customer_sales", "Net sales by month", "show_chart"):
         months = pd.date_range(all_orders["Month"].min(), all_orders["Month"].max(), freq="MS")
         monthly = orders.groupby("Month")["NetSales"].sum().reindex(months, fill_value=0)
         show_chart(monthly_bars(monthly), height=300, name="customer_sales")
         st.caption("December 2011 covers 1–9 December only.")
 
 with segment_column:
-    with card("dark_segment", "Segment", "groups"):
+    with card("dark_segment", "Segment", "group"):
         headline(short_name(customer["Segment"]), f"{len(segment):,} customers in this segment")
         action_list(**SEGMENTS[customer["Segment"]])
 
 recommendation_column, history_column = st.columns(2)
 
 with recommendation_column:
-    with card("recommendations", "Recommended products", "recommend"):
+    with card("recommendations", "Recommended products", "add_shopping_cart"):
         recommendations = load_table("recommendations")
         recommendations = recommendations[recommendations["CustomerID"] == customer_id]
         if recommendations.empty:
@@ -95,7 +95,7 @@ with recommendation_column:
             recommendation_table(recommendations.sort_values("Rank").merge(products, on="StockCode"))
 
 with history_column:
-    with card("customer_products", "Most bought products", "inventory_2"):
+    with card("customer_products", "Most bought products", "sell"):
         purchased = load_table("customer_products")
         purchased = purchased[purchased["CustomerID"] == customer_id]
         product_table(purchased.merge(products, on="StockCode"))

@@ -21,7 +21,7 @@ most_common = pairs.loc[pairs["Orders"].idxmax()]
 strongest = pairs.loc[pairs["Lift"].idxmax()]
 paired_sales = product_sales.loc[product_sales["StockCode"].isin(rules["StockCode"]), "NetSales"].sum()
 
-page_title("Product bundling", "Products often bought in the same order, 1 Dec 2009 – 9 Dec 2011")
+page_title("Product bundling")
 
 metrics = st.columns(4)
 show_metric(
@@ -34,7 +34,7 @@ show_metric(
 show_metric(
     metrics[1],
     "Products in a pair",
-    ":material/inventory_2:",
+    ":material/sell:",
     f"{rules['StockCode'].nunique():,}",
     f"{paired_sales / product_sales['NetSales'].sum():.0%} of net sales",
 )
@@ -66,7 +66,7 @@ best = matches.iloc[0]
 bundle_column, match_column = st.columns([1, 2.2])
 
 with bundle_column:
-    with card("dark_bundle", "Suggested bundle", "redeem"):
+    with card("dark_bundle", "Suggested bundle", "package_2"):
         headline(f"£{prices[code] + prices[best['PairedCode']]:,.2f}", "typical price for one of each")
         action_list(
             f"{best['Product']} + {best['PairedProduct']}",
@@ -88,7 +88,7 @@ with match_column:
         count = f"Top {len(shown)} of {len(matches)} matches. " if len(matches) > len(shown) else ""
         st.caption(f"{count}Also bought is the share of orders with this product that include the match.")
 
-with card("pairs", "All product pairs", "table_chart"):
+with card("pairs", "All product pairs", "table_rows"):
     listed = pairs[["Product", "PairedProduct", "Orders", "Confidence", "Lift"]]
     st.dataframe(
         listed.assign(Confidence=listed["Confidence"] * 100),
