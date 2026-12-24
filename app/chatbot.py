@@ -1,4 +1,5 @@
 import json
+import os
 from functools import lru_cache
 from operator import add
 from pathlib import Path
@@ -131,6 +132,10 @@ def build_chatbot(router, analyst, tools=TOOLS):
     graph.add_conditional_edges("check_answer", after_checking, ["choose_tool", "give_up", END])
     graph.add_edge("give_up", END)
     return graph.compile()
+
+
+def has_api_key():
+    return bool(os.getenv("GOOGLE_API_KEY") or os.getenv("GEMINI_API_KEY"))
 
 
 @lru_cache

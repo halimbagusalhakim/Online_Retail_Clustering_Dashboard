@@ -1,6 +1,6 @@
 import streamlit as st
 
-from chatbot import ask
+from chatbot import ask, has_api_key
 from components import page_title
 from service_errors import SERVICE_ERRORS
 
@@ -12,6 +12,7 @@ EXAMPLES = [
     "On which weekday do we sell the most?",
 ]
 UNAVAILABLE = "The assistant is busy right now. Please wait a minute and ask again."
+NO_API_KEY = "Add a Gemini API key to the `.env` file and restart the app to use the assistant."
 
 
 def start_new_chat():
@@ -29,6 +30,8 @@ def show_message(message):
 
 
 def answer_question(question):
+    if not has_api_key():
+        return {"role": "assistant", "text": NO_API_KEY, "failed": True}
     history = [(message["role"], message["text"]) for message in chat if not message.get("failed")]
     try:
         reply = ask(question, history)
