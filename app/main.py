@@ -15,6 +15,7 @@ pages = [
     st.Page("views/customer_segments.py", title="Customer segments", icon=":material/groups:"),
     st.Page("views/customer_detail.py", title="Customer detail", icon=":material/person_search:"),
     st.Page("views/product_bundling.py", title="Product bundling", icon=":material/shopping_basket:"),
+    st.Page("views/assistant.py", title="Data assistant", icon=":material/forum:"),
 ]
 page = st.navigation(pages, position="hidden")
 
