@@ -4,7 +4,7 @@ from chatbot import ask
 from components import page_title
 from service_errors import SERVICE_ERRORS
 
-AVATARS = {"user": ":material/person:", "assistant": ":material/forum:"}
+AVATARS = {"user": ":material/person:", "assistant": ":material/chat:"}
 EXAMPLES = [
     "What were net sales in France in 2011?",
     "Who are the top At-Risk customers in Germany?",
@@ -43,7 +43,7 @@ question = st.chat_input("Ask a question about the shop")
 with st.container(key="assistant"):
     title_column, button_column = st.columns([4, 1], vertical_alignment="center")
     with title_column:
-        page_title("Data assistant", "Ask about sales, customers and products, 1 Dec 2009 – 9 Dec 2011")
+        page_title("Data assistant")
     button_column.button(
         "New chat", icon=":material/add:", on_click=start_new_chat, disabled=not chat, width="stretch"
     )

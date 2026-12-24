@@ -17,8 +17,9 @@ def card(key, title, icon, legend=()):
         yield
 
 
-def page_title(title, note):
-    st.html(f'<h1 class="page-title">{escape(title)}</h1><div class="page-note">{escape(note)}</div>')
+def page_title(title, note=None):
+    subtitle = f'<div class="page-note">{escape(note)}</div>' if note else ""
+    st.html(f'<h1 class="page-title">{escape(title)}</h1>{subtitle}')
 
 
 def headline(value, note):

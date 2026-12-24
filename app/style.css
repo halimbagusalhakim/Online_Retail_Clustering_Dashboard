@@ -1,4 +1,7 @@
+@import url("https://fonts.googleapis.com/css2?family=Material+Symbols+Sharp:opsz,wght,FILL,GRAD@24,300,0,0&display=block");
+
 :root {
+  --icons: "Material Symbols Sharp", "Material Symbols Rounded";
   --ink: #151c33;
   --muted: #66708a;
   --line: #e4e8f1;
@@ -8,7 +11,7 @@
 }
 
 [data-testid="stApp"] {
-  background: #f3f5f9;
+  background: #ffffff;
 }
 
 [data-testid="stMainBlockContainer"] {
@@ -49,30 +52,21 @@
   font-weight: 600;
 }
 
+.icon,
+[data-testid="stIconMaterial"] {
+  font-family: var(--icons) !important;
+  font-weight: 300 !important;
+}
+
 .icon {
-  font-family: "Material Symbols Rounded";
-  font-size: 1.2rem;
-  font-weight: 400;
+  font-size: 1.35rem;
   line-height: 1;
 }
 
 .brand {
-  display: flex;
-  align-items: center;
-  gap: 0.7rem;
   margin-bottom: 1rem;
   font-size: 1.05rem;
   font-weight: 700;
-}
-
-.brand .icon {
-  display: grid;
-  place-items: center;
-  width: 2.3rem;
-  height: 2.3rem;
-  border-radius: 11px;
-  background: var(--ink);
-  color: #ffffff;
 }
 
 .source {
@@ -121,7 +115,7 @@
 }
 
 [data-testid="stMetric"] label [data-testid="stIconMaterial"] {
-  color: var(--accent);
+  color: var(--ink);
 }
 
 [class*="st-key-card_"] {
@@ -141,21 +135,6 @@
   gap: 0.6rem;
   font-size: 1rem;
   font-weight: 600;
-}
-
-.card-head .icon {
-  display: grid;
-  place-items: center;
-  width: 2rem;
-  height: 2rem;
-  border-radius: 10px;
-  background: var(--wash);
-  color: var(--accent);
-}
-
-[class*="st-key-card_dark"] .card-head .icon {
-  background: rgba(255, 255, 255, 0.12);
-  color: #ffffff;
 }
 
 .legend {
@@ -319,7 +298,7 @@
 }
 
 [data-testid="stBottom"] > div {
-  background: #f3f5f9;
+  background: #ffffff;
 }
 
 [data-testid="stBottomBlockContainer"] {
